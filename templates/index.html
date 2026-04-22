@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City Weather</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Current Weather</h1>
+    <p class="subtitle">Enter a city to see current conditions.</p>
+
+    <form method="post" class="weather-form" novalidate>
+      <label for="city">City</label>
+      <div class="row">
+        <input
+          id="city"
+          name="city"
+          type="text"
+          value="{{ city }}"
+          placeholder="Example: Houston"
+          autocomplete="off"
+          required
+        >
+        <button type="submit">Get Weather</button>
+      </div>
+    </form>
+
+    {% if error %}
+      <section class="card error" role="alert">
+        <p>{{ error }}</p>
+      </section>
+    {% endif %}
+
+    {% if weather %}
+      <section class="card result">
+        <div class="result-header">
+          <h2>{{ weather.city }}</h2>
+          <img src="{{ weather.icon_url }}" alt="{{ weather.description }} icon" width="80" height="80">
+        </div>
+        <p class="temp">{{ '%.1f'|format(weather.temperature) }}&deg;F</p>
+        <p>Feels like {{ '%.1f'|format(weather.feels_like) }}&deg;F</p>
+        <p>{{ weather.description }}</p>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
